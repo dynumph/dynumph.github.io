@@ -14,7 +14,7 @@ Bayaran: DuitNow QR (nama: dynumph) atau Transfer TNG eWallet 9988001014432.
 - No. pesanan bermula `DYN-`. Simpanan telefon (`dyn_*`) dan cache (`dyn-*`) berasingan dari GSB.
 
 ## Belum siap
-- Deploy Apps Script dalam akaun Google adik, kemudian isi `API_URL` dalam `config.js` (owner minta buat paling akhir).
+- (Siap) Apps Script deploy dalam akaun Google adik, versi 1. `API_URL` dah diisi.
 - Hidupkan GitHub Pages (Settings → Pages → main).
 
 
