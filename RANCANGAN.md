@@ -1,6 +1,6 @@
 # Rancangan DYNUMPH
 
-Kedai: **DYNUMPH** · "Cheese on, stress gone" · WhatsApp 011-2601 3911
+Kedai: **DYNUMPH** · "Cheese on, stress gone" · WhatsApp 011-3551 6790
 Bayaran: DuitNow QR (nama: dynumph) atau Transfer TNG eWallet 9988001014432.
 
 ## Siap
