@@ -1,6 +1,6 @@
 // Kad DYNUMPH Club untuk customer: 1 item (kecuali Refreshing) = 1 cop, 12 cop = 1 hadiah PERCUMA
 // Tukar teks hadiah di sini sahaja:
-const HADIAH = { tajuk: "1 ITEM PERCUMA", pilih: "Mana-mana item kecuali Refreshing" };
+const HADIAH = { tajuk: "1 MINUMAN PERCUMA", pilih: "Pilih mana-mana satu minuman" };
 const GSB_TIERS = {ahli:{nama:"AHLI", c:"k2"}, silver:{nama:"SILVER", c:"k4"}, gold:{nama:"GOLD", c:"k3"}, black:{nama:"BLACK", c:"k1"}};
 const gsbTier = kad => kad >= 6 ? "black" : kad >= 4 ? "gold" : kad >= 2 ? "silver" : "ahli";
 function gsbEsc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }

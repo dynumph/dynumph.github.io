@@ -7,7 +7,7 @@ Bayaran: DuitNow QR (nama: dynumph) atau Transfer TNG eWallet 9988001014432.
 - Salinan penuh sistem GSB: laman order, laman cop di kedai (chop), app admin (PWA), kad DYNUMPH Club, laporan jualan.
 - Warna ikut logo: hijau gelap + oren. Logo tulisan DYNUMPH di atas laman; ikon app huruf "D".
 - Menu ikut kategori: Makanan, Cheese Foam, Original, Taufufa, Refreshing. Semua item boleh diorder sendiri (tiada add-on).
-- Kad cop: semua item dapat cop **kecuali Refreshing**. 12 cop = 1 hadiah (teks hadiah dalam `kad.js` dan `admin.html`, pemboleh ubah `HADIAH`).
+- Kad cop: semua item dapat cop **kecuali Refreshing**. 12 cop = 1 minuman percuma (teks hadiah dalam `kad.js` dan `admin.html`, pemboleh ubah `HADIAH`).
 - Editor menu dalam app: ada ruang Kategori, dan pilihan "Dapat cop / Tiada cop".
 - Tiada stok ayam bersama; guna butang Habis setiap menu.
 - Banner asal: gambar Dynumph dengan dua cawan cheesefoam (img/banner.jpg). Owner boleh tukar dari app.
@@ -16,7 +16,7 @@ Bayaran: DuitNow QR (nama: dynumph) atau Transfer TNG eWallet 9988001014432.
 ## Belum siap
 - Deploy Apps Script dalam akaun Google adik, kemudian isi `API_URL` dalam `config.js` (owner minta buat paling akhir).
 - Hidupkan GitHub Pages (Settings → Pages → main).
-- Sahkan hadiah 12 cop.
+
 
 ## Owner tak mahu
 - (belum ada)
