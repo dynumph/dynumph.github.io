@@ -11,10 +11,12 @@ Owner guna telefon, cakap Melayu. Jawab ringkas, langkah satu-satu, link boleh t
 5. Owner nak tengok **gambar contoh dulu** sebelum apa-apa diubah. Ubah hanya bila owner kata "buat".
 6. Kalau tak pasti owner maksudkan apa, tanya atau minta screenshot. Jangan teka.
 
+Baca `PANDUAN-A-Z.md` dulu: semua link, menu, akaun dan cara ubah ada di situ.
+
 ## Jangan ganggu sistem GSB
-- Kedua-dua laman duduk di domain yang sama (`shaifulyusri.github.io`), jadi simpanan telefon dikongsi.
-  Semua kunci `localStorage` mesti bermula `dyn_`, dan cache service worker mesti bermula `dyn-`.
-- `config.js` mesti tunjuk ke Apps Script DYNUMPH sendiri, bukan GSB.
+- Laman ini di https://dynumph.github.io/ (repo `dynumph/dynumph.github.io`), berasingan dari GSB.
+  Kekalkan kunci `localStorage` bermula `dyn_` dan cache service worker bermula `dyn-`.
+- `config.js` mesti tunjuk ke Apps Script DYNUMPH sendiri (akaun Google adik owner), bukan GSB.
 
 ## Selepas siap kerja
 - Tambah ciri baru dalam `RANCANGAN.md` (bahagian Siap), dan yang owner tolak dalam "Owner tak mahu".

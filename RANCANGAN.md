@@ -13,10 +13,14 @@ Bayaran: DuitNow QR (nama: dynumph) atau Transfer TNG eWallet 9988001014432.
 - Banner asal: gambar Dynumph dengan dua cawan cheesefoam (img/banner.jpg). Owner boleh tukar dari app.
 - No. pesanan bermula `DYN-`. Simpanan telefon (`dyn_*`) dan cache (`dyn-*`) berasingan dari GSB.
 
-## Belum siap
-- (Siap) Apps Script deploy dalam akaun Google adik, versi 1. `API_URL` dah diisi.
-- Hidupkan GitHub Pages (Settings → Pages → main).
+- Apps Script deploy dalam akaun Google adik (versi 1), `API_URL` diisi. Laman live di https://dynumph.github.io/.
+- Repo dipindah ke organisasi `dynumph` (nama repo `dynumph.github.io`).
+- Poster QR A4 (PDF + PNG) untuk ORDER dan COP, diserahkan kepada owner.
+- Panduan penuh: `PANDUAN-A-Z.md`.
 
+## Belum siap
+- Pasang GitHub App Claude pada organisasi `dynumph` supaya Claude boleh push.
+- Order ujian sebenar dari telefon (pastikan Sheet dan folder resit terbina).
 
 ## Owner tak mahu
 - (belum ada)
