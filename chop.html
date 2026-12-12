@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DYNUMPH Club · Cop di Kedai</title>
+<meta name="theme-color" content="#011f05">
+<link rel="icon" href="img/icon.png">
+<style>
+  :root{
+    --red:#012e07; --red-dark:#063d0e; --red-deep:#011f05;
+    --gold:#ff6f12; --gold-soft:#ffa65e; --cream:#fbf3e6; --brown:#ff6f12;
+    --green:#25d366;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--red);color:var(--cream);line-height:1.4}
+  .gold-line{height:5px;background:var(--gold)}
+  .awning{height:22px;background:repeating-linear-gradient(90deg,var(--brown) 0 30px,#fff 30px 60px);border-bottom:4px solid var(--gold)}
+  .wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+  .hero{text-align:center;margin-top:6px}
+  .logo3d{width:min(280px,84%);margin:0 auto;animation:float3d 3.6s ease-in-out infinite}
+  .logo3d img{width:100%;display:block;filter:drop-shadow(0 0 10px rgba(255,111,18,.55));animation:glow 2.4s ease-in-out infinite}
+  @keyframes float3d{0%,100%{transform:translateY(0) rotateY(-8deg)}50%{transform:translateY(-6px) rotateY(8deg)}}
+  @keyframes glow{0%,100%{filter:drop-shadow(0 0 6px rgba(255,111,18,.45))}50%{filter:drop-shadow(0 0 16px rgba(255,111,18,.9))}}
+  @media (prefers-reduced-motion:reduce){.logo3d,.logo3d img{animation:none}}
+  h1{color:var(--gold);font-size:1.5rem;margin:8px 0 2px;text-transform:uppercase;letter-spacing:1px;font-weight:900}
+  .sub{opacity:.9;margin:0}
+  h2{font-size:1rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);margin:20px 0 8px;font-weight:900}
+  .card{background:var(--red-dark);border:2px solid var(--gold);border-radius:16px;padding:6px 14px}
+  .item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid rgba(255,111,18,.25)}
+  .item:last-child{border-bottom:0}
+  .item .info{flex:1;min-width:0}
+  .item b{display:block;text-transform:uppercase;font-size:.95rem}
+  .item small{color:var(--gold);font-weight:800}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty button{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);background:transparent;color:var(--gold);font-size:1.3rem;font-weight:900}
+  .qty button.plus{background:var(--gold);color:var(--red-deep)}
+  .qty span{min-width:20px;text-align:center;font-weight:900;font-size:1.1rem}
+  label{display:block;font-size:.85rem;font-weight:700;margin:12px 0 5px;color:var(--gold-soft)}
+  input{width:100%;padding:12px;border-radius:10px;border:2px solid transparent;background:var(--cream);color:#2a0f08;font:inherit;font-size:1rem}
+  input:focus{outline:none;border-color:var(--gold)}
+  .pick{display:block;text-align:center;margin:12px 0 6px;padding:13px;border-radius:12px;border:2px dashed var(--gold);color:var(--gold);font-weight:800;cursor:pointer}
+  .pick input{display:none}
+  #prev img{max-width:100%;max-height:220px;border-radius:10px;display:block;margin:6px auto}
+  #prev small{display:block;text-align:center;opacity:.85}
+  .send{display:block;width:100%;margin-top:18px;padding:16px;border:0;border-radius:14px;background:var(--gold);color:var(--red-deep);font:inherit;font-weight:900;font-size:1.1rem;cursor:pointer}
+  .send:disabled{opacity:.6}
+  .note{font-size:.82rem;opacity:.85;text-align:center;margin-top:10px}
+  .done{text-align:center;padding:26px 16px;border:3px solid var(--gold);border-radius:18px;background:var(--red-dark);margin-top:16px}
+  .done .big{font-size:3.2rem}
+  .done h3{color:var(--gold);font-size:1.35rem;margin:6px 0}
+  .done .no{display:inline-block;margin-top:10px;padding:8px 16px;border-radius:10px;background:var(--gold);color:var(--red-deep);font-weight:900;font-size:1.2rem}
+  .hidden{display:none!important}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:var(--red-deep);font-weight:900;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center;z-index:10}
+  .toast.show{opacity:1}
+  a{color:var(--gold)}
+</style>
+<link rel="stylesheet" href="kad.css">
+<style>
+  .kadmsg{text-align:center;font-weight:700;font-size:.92rem;margin:8px 0 0}
+  .kadmsg small{font-weight:600;opacity:.9}
+  .rule{text-align:center;font-weight:700;margin:12px 0 0;font-size:.95rem}
+  .kat{margin:12px 0 0;padding:4px 0;border-bottom:2px solid var(--gold);color:var(--gold);font-weight:900;text-transform:uppercase;letter-spacing:1px;font-size:.85rem}
+  .rule small{display:block;font-weight:600;opacity:.85;margin-top:2px}
+</style>
+<script src="config.js"></script>
+<script src="kad.js"></script>
+<script>addEventListener("DOMContentLoaded", () => { document.querySelectorAll(".hadiah-tajuk").forEach(e => e.textContent = HADIAH.tajuk); document.querySelectorAll(".hadiah-pilih").forEach(e => e.textContent = HADIAH.pilih); });</script>
+</head>
+<body>
+<div class="gold-line"></div><div class="awning"></div>
+<div class="wrap">
+  <div class="hero">
+    <div class="logo3d"><img src="img/wordmark.png" alt="DYNUMPH"></div>
+    <h1>👑 DYNUMPH Club</h1>
+    <p class="sub">Cop untuk pembelian <b>di kedai</b></p>
+  </div>
+
+  <div id="mykad"></div>
+  <p class="rule">1 item = 1 cop · 12 cop = <span class="hadiah-tajuk"></span> 🎁<small><span class="hadiah-pilih"></span>.<br>Minuman Refreshing tak dapat cop.<br>Cop luput jika tiada pembelian dalam 3 bulan.</small></p>
+
+  <div id="form">
+    <h2>Maklumat anda</h2>
+    <div class="card" style="padding:4px 14px 14px">
+      <label for="nama">Nama</label>
+      <input id="nama" autocomplete="name" placeholder="Nama anda">
+      <label for="telefon">No. Telefon (WhatsApp)</label>
+      <input id="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 012-345 6789">
+      <small style="display:block;margin-top:4px;opacity:.8;font-size:.78rem">Cop disimpan ikut nombor telefon. Guna nombor yang sama setiap kali.</small>
+    </div>
+
+    <h2>Apa yang anda beli tadi?</h2>
+    <div class="card" id="menu"></div>
+
+
+    <button class="send" id="send">⭐ Minta Cop</button>
+    <p class="note">Staf akan sahkan cop anda di kedai.</p>
+  </div>
+
+  <div id="done" class="done hidden">
+    <div class="big">✅</div>
+    <h3>Permintaan cop dihantar!</h3>
+    <p>Tunjuk skrin ini kepada staf untuk disahkan.</p>
+    <div id="d-cop" style="font-size:1.15rem;font-weight:900;margin-top:8px"></div>
+    <div class="no" id="d-no"></div>
+    <p style="margin-top:14px"><a href="index.html">Order online di sini →</a></p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+// Item yang dapat cop sahaja (Refreshing tak dikira). Senarai dikemas kini dari sistem bila owner ubah menu.
+let ITEMS = [
+  ["Makanan","Chicken Tenders",17],["Makanan","Mini Chicken Tenders",11],["Makanan","Kaki Ayam Tanpa Tulang Crispy",10],["Makanan","Chezzy Chicken Bowl",9],["Makanan","Chezzy Fries",5],
+  ["Cheese Foam","Thai Green Tea Cheesefoam",9],["Cheese Foam","Thai Red Tea Cheesefoam",9],["Cheese Foam","Taro Cheesefoam",9],["Cheese Foam","Chocolate Cheesefoam",9],["Cheese Foam","Coffee Cheesefoam",9],
+  ["Original","Thai Red Tea",7],["Original","Thai Green Tea",7],["Original","Chocolate",7],["Original","Taro",7],["Original","Coffee",7],
+  ["Taufufa","Thai Green Tea Taufufa",8],["Taufufa","Thai Red Tea Taufufa",8],["Taufufa","Taro Taufufa",8],["Taufufa","Chocolate Taufufa",8],
+].map(([kat, name, price]) => ({kat, name, price, main:true}));
+let qty = ITEMS.map(() => 0), V2 = false;
+let photo = null, toastT;
+const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); };
+
+function draw(){
+  $("#menu").innerHTML = ITEMS.map((it, i) => (it.kat && it.kat !== (ITEMS[i - 1] || {}).kat ? `<div class="kat">${gsbEsc(it.kat)}</div>` : "") + `<div class="item"><div class="info"><b>${gsbEsc(it.name)}</b><small>${qty[i] ? "+" + qty[i] + " cop" : "1 item = 1 cop"}</small></div>
+    <div class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="Kurang ${gsbEsc(it.name)}">−</button><span>${qty[i]}</span><button type="button" class="plus" data-i="${i}" data-d="1" aria-label="Tambah ${gsbEsc(it.name)}">+</button></div></div>`).join("");
+  const n = qty.reduce((a, b) => a + b, 0);
+  $("#send").textContent = n ? `⭐ Minta ${n} Cop` : "⭐ Minta Cop";
+}
+draw();
+if(typeof API_URL !== "undefined" && API_URL)
+  fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({action:"shop"})})
+    .then(r => r.json()).then(o => {
+      if(!o || !Array.isArray(o.menu)) return;
+      V2 = true;
+      const mains = o.menu.filter(m => m.main);
+      if(mains.length && !qty.some(Boolean)){ ITEMS = mains; qty = ITEMS.map(() => 0); draw(); }
+    }).catch(() => {});
+// Tunjuk kad customer (jika no. telefon disimpan)
+async function showKad(){
+  const tel = $("#telefon").value.trim(); if(tel.replace(/\D/g, "").length < 9) return;
+  try{ const k = await gsbSemak(tel); if(k && !k.bad) $("#mykad").innerHTML = gsbKad(k.cop, $("#nama").value.trim(), k.hadiah, k.luput, k.hangus) + (k.tunggu ? `<p class="kadmsg">⏳ +${k.tunggu} cop menunggu pengesahan.</p>` : ""); }catch(e){}
+}
+$("#menu").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; const i = +b.dataset.i; qty[i] = Math.max(0, Math.min(20, qty[i] + Number(b.dataset.d))); draw(); });
+
+try{ const c = JSON.parse(localStorage.getItem("dyn_cust") || "null"); if(c){ $("#nama").value = c.nama || ""; $("#telefon").value = c.telefon || ""; } }catch(e){}
+showKad();
+$("#telefon").addEventListener("change", showKad);
+
+async function shrink(file){
+  const url = URL.createObjectURL(file);
+  try{
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    const k = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", 0.7);
+  } finally { URL.revokeObjectURL(url); }
+}
+// Tiada gambar: buat kad ringkas sebagai rekod
+async function placeholder(nama, telefon){
+  const c = document.createElement("canvas"); c.width = 600; c.height = 380;
+  const x = c.getContext("2d");
+  x.fillStyle = "#063d0e"; x.fillRect(0, 0, 600, 380);
+  x.strokeStyle = "#ff6f12"; x.lineWidth = 10; x.strokeRect(5, 5, 590, 370);
+  try{ const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = "img/logo-clear.png"; }); x.drawImage(img, 230, 22, 140, 140 * img.naturalHeight / img.naturalWidth); }catch(e){}
+  x.textAlign = "center"; x.fillStyle = "#ff6f12"; x.font = "900 34px sans-serif"; x.fillText("COP DI KEDAI", 300, 210);
+  x.fillStyle = "#fff7ea"; x.font = "700 26px sans-serif"; x.fillText(nama, 300, 255); x.fillText(telefon, 300, 292);
+  x.font = "500 20px sans-serif"; x.fillText(new Date().toLocaleString("ms-MY"), 300, 335);
+  return c.toDataURL("image/jpeg", 0.8);
+}
+
+$("#send").addEventListener("click", async () => {
+  const nama = $("#nama").value.trim(), telefon = $("#telefon").value.trim(), d = telefon.replace(/\D/g, "");
+  if(!nama){ toast("Sila isi nama"); $("#nama").focus(); return; }
+  if(d.length < 9 || d.length > 13){ toast("Sila isi No. Telefon yang betul"); $("#telefon").focus(); return; }
+  if(!qty.some(Boolean)){ toast("Tekan + untuk item yang anda beli"); $("#menu").scrollIntoView({behavior:"smooth", block:"center"}); return; }
+  if(typeof API_URL === "undefined" || !API_URL){ toast("Sistem belum disambungkan"); return; }
+  const last = Number(localStorage.getItem("dyn_chop_at") || 0);
+  if(Date.now() - last < 10 * 60000 && !confirm("Anda baru minta cop tadi. Hantar lagi?")) return;
+  try{ localStorage.setItem("dyn_cust", JSON.stringify({nama, telefon})); }catch(e){}
+  const btn = $("#send"); btn.disabled = true; btn.textContent = "Menghantar…";
+  try{
+    const image = V2 ? "" : (photo || await placeholder(nama, telefon));   // sistem baru tak perlu gambar
+    const items = ITEMS.map((it, i) => ({name: it.name, qty: qty[i]})).filter(x => x.qty);
+    const res = await fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({nama, telefon, nota: "🏪 CHOP OFFLINE · tunggu sahkan", items, image})});
+    const out = await res.json();
+    if(out.closed){ toast("Kedai tutup sekarang. Cuba lagi bila kedai buka."); return; }
+    if(!out.ok) throw new Error(out.error || "Gagal");
+    localStorage.setItem("dyn_chop_at", String(Date.now()));
+    $("#toast").classList.remove("show"); $("#d-no").textContent = out.no;
+    $("#d-cop").textContent = `+${qty.reduce((a, b) => a + b, 0)} cop · menunggu staf sahkan`; $("#form").classList.add("hidden"); $("#done").classList.remove("hidden");
+    scrollTo({top: 0, behavior: "smooth"});
+  }catch(err){ toast("Tak dapat hantar. Semak internet dan cuba lagi."); }
+  finally{ btn.disabled = false; draw(); }
+});
+</script>
+</body>
+</html>

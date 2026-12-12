@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DYNUMPH — Cheese On, Stress Gone | Order Online</title>
+<meta name="description" content="Chicken tenders, chezzy bowl & minuman cheesefoam. Order terus melalui WhatsApp.">
+<meta name="theme-color" content="#012e07">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="DYNUMPH — Order Online">
+<meta property="og:description" content="Cheese on, stress gone. Chicken tenders, chezzy bowl & minuman cheesefoam. Dari RM4.">
+<meta property="og:image" content="img/banner.jpg">
+<style>
+  :root{
+    --red:#012e07; --red-dark:#063d0e; --red-deep:#011f05;
+    --gold:#ff6f12; --gold-soft:#ffa65e; --cream:#fbf3e6; --brown:#ff6f12;
+    --green:#25d366; --green-dark:#1da851;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--red); color:var(--cream); line-height:1.4;
+    padding-bottom:110px;
+  }
+  .gold-line{height:5px;background:var(--gold)}
+  .awning{height:26px;
+    background:repeating-linear-gradient(90deg,var(--brown) 0 30px,#fff 30px 60px);
+    -webkit-mask:linear-gradient(#000,#000) top/100% 11px no-repeat, radial-gradient(circle 15px at 15px 11px,#000 97%,transparent) 0 0/30px 26px repeat-x;
+            mask:linear-gradient(#000,#000) top/100% 11px no-repeat, radial-gradient(circle 15px at 15px 11px,#000 97%,transparent) 0 0/30px 26px repeat-x;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px}
+  header{display:flex;align-items:center;gap:14px;padding:14px 0 10px}
+  header img{width:78px;height:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+  header h1{font-size:1.5rem;font-weight:900;letter-spacing:.5px;line-height:1.1;text-transform:uppercase}
+  header p{font-size:.9rem;opacity:.85}
+  header{justify-content:center;padding:18px 0 14px}
+  header img.wm{width:min(320px,86%)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .banner{width:100%;border-radius:14px;display:block;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  h2{font-size:1.05rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);margin:22px 0 10px;font-weight:900}
+  .card{background:var(--red-dark);border:2px solid var(--gold);border-radius:16px;padding:6px 14px}
+  .item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,111,18,.25)}
+  .item:last-child{border-bottom:0}
+  .kat{display:flex;align-items:center;gap:8px;margin:14px 0 2px;padding:6px 0;border-bottom:2px solid var(--gold);color:var(--gold);font-weight:900;text-transform:uppercase;letter-spacing:1px;font-size:.92rem}
+  .kat:first-child{margin-top:6px}
+  .kat small{margin-left:auto;font-size:.68rem;letter-spacing:0;text-transform:none;opacity:.8;font-weight:700;color:var(--cream)}
+  .info{flex:1;min-width:0}
+  .name{font-weight:900;text-transform:uppercase;font-size:1rem;letter-spacing:.3px}
+  .desc{font-size:.82rem;opacity:.85;margin-top:2px}
+  .price{color:var(--gold);font-weight:900;font-size:1.05rem;margin-top:4px}
+  .qty{display:flex;align-items:center;gap:6px;flex-shrink:0}
+  .qty button{width:38px;height:38px;border-radius:50%;border:2px solid var(--gold);background:transparent;color:var(--gold);font-size:1.3rem;font-weight:900;cursor:pointer;line-height:1}
+  .qty button.plus{background:var(--gold);color:var(--red-deep)}
+  .qty button:active{transform:scale(.92)}
+  .qty span{min-width:22px;text-align:center;font-weight:900;font-size:1.1rem}
+  label{display:block;font-size:.85rem;font-weight:700;margin:12px 0 5px;color:var(--gold-soft)}
+  input,textarea{width:100%;padding:12px;border-radius:10px;border:2px solid transparent;background:var(--cream);color:#2a0f08;font:inherit;font-size:1rem}
+  #ambil-masa select{flex:1;padding:12px 8px;border-radius:10px;border:2px solid transparent;background:var(--cream);color:#2a0f08;font:inherit;font-size:1.05rem;font-weight:700}
+  input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+  textarea{resize:vertical;min-height:60px}
+  .seg{display:flex;gap:8px}
+  .seg label{flex:1;margin:0;cursor:pointer}
+  .seg input{position:absolute;opacity:0;width:1px;height:1px}
+  .seg span{display:block;text-align:center;padding:11px 6px;border-radius:10px;border:2px solid var(--gold);color:var(--cream);font-weight:700;font-size:.92rem}
+  .seg input:checked + span{background:var(--gold);color:var(--red-deep)}
+  .seg input:focus-visible + span{outline:3px solid var(--cream)}
+  .hidden{display:none!important}
+  .kad-setia{margin:22px 0 6px;padding:14px;border-radius:16px;background:linear-gradient(135deg,var(--red-dark),#011a04);border:2px solid var(--gold);box-shadow:0 0 18px rgba(255,111,18,.25)}
+  .ks-top{display:flex;justify-content:space-between;color:var(--gold);font-weight:900;letter-spacing:1px}
+  .ks-dots{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:10px 0}
+  .ks-dots i{font-style:normal;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,111,18,.6);display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:800;color:var(--gold-soft)}
+  .ks-dots i.g{border-style:solid;background:var(--gold);font-size:.7rem}
+  .kad-setia p{margin:0;font-size:.9rem;text-align:center}
+  .kad-setia small{opacity:.85}
+  .info-note{margin-top:14px;padding:12px;border-radius:10px;background:rgba(255,111,18,.12);border:1px dashed var(--gold);font-size:.92rem;display:grid;gap:4px}
+  .card.form{padding:4px 14px 16px}
+  .qrbox{text-align:center;padding:16px 14px}
+  .qrbox img{width:100%;max-width:300px;border-radius:12px;display:block;margin:0 auto}
+  .qrbox p{font-size:.88rem;margin-top:10px;opacity:.9}
+  .qrbox a{display:inline-block;margin-top:10px;color:var(--gold);font-weight:700}
+  .receipt{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,111,18,.35);text-align:center}
+  .receipt .step{font-weight:900;color:var(--gold);font-size:.95rem;margin-bottom:8px}
+  .pick{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--red-deep);font-weight:900;border-radius:12px;padding:12px 18px;cursor:pointer;font-size:1rem}
+  .pick input{position:absolute;opacity:0;width:1px;height:1px}
+  .pick:focus-within{outline:3px solid var(--cream)}
+  #r-preview{margin-top:12px}
+  #r-preview img{max-width:160px;max-height:220px;border-radius:10px;border:2px solid var(--gold);display:block;margin:0 auto}
+  #r-preview small{display:block;margin-top:6px;opacity:.85}
+  .bank{display:grid;gap:8px;text-align:left}
+  .bk-row{background:rgba(0,0,0,.22);border:1px solid var(--gold);border-radius:10px;padding:10px 12px}
+  .bk-row small{display:block;font-size:.75rem;opacity:.8}
+  .bk-row b{font-size:1.05rem}
+  .bk-row.acc{display:flex;align-items:center;gap:10px}
+  .bk-row.acc div{flex:1;min-width:0}
+  .bk-row.acc b{font-size:1.3rem;letter-spacing:1px;color:var(--gold)}
+  #bk-copy{background:var(--gold);color:var(--red-deep);border:0;border-radius:10px;padding:12px 14px;font:inherit;font-weight:900;cursor:pointer;white-space:nowrap}
+  .qrbox p.first{font-size:.8rem;opacity:.8;margin-top:12px}
+  .qrbox p.first a{margin:0}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:var(--red-deep);border-top:3px solid var(--gold);padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.35)}
+  .bar .wrap{display:flex;align-items:center;gap:12px;padding:0}
+  .total small{display:block;font-size:.75rem;opacity:.8}
+  .total b{font-size:1.45rem;color:var(--gold);font-weight:900}
+  .closed{background:#b3261e;color:#fff;font-weight:900;text-align:center;padding:14px;border-radius:12px;margin:12px 0;font-size:1.05rem}
+  .send:disabled{background:#888;cursor:not-allowed}
+  .send{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;border:0;border-radius:12px;padding:14px 10px;font:inherit;font-weight:900;font-size:1rem;cursor:pointer}
+  .send.empty{background:#4f8f63}
+  .send:active{background:var(--green-dark)}
+  .confirm{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+  .confirm .box{background:var(--red-deep,#063d0e);border:3px solid var(--gold);border-radius:18px 18px 0 0;width:100%;max-width:560px;max-height:85vh;overflow:auto;padding:18px;color:var(--cream)}
+  .confirm h3{color:var(--gold);margin:0 0 10px;font-size:1.15rem}
+  .confirm .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(255,111,18,.35)}
+  .confirm .tot{font-size:1.3rem;font-weight:900;color:var(--gold)}
+  .confirm .btns{display:flex;gap:10px;margin-top:14px}
+  .confirm .btns button{flex:1;padding:14px;border-radius:12px;font:inherit;font-weight:900;font-size:1rem;cursor:pointer}
+  .confirm .back{background:none;border:2px solid var(--gold);color:var(--gold)}
+  .confirm .ok{background:var(--green);border:0;color:#fff}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--gold);color:var(--red-deep);font-weight:900;padding:12px 18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center;z-index:10}
+  .toast.show{opacity:1}
+  .msg{color:var(--gold-soft);font-size:.85rem;margin-top:8px;min-height:1.2em}
+  footer{text-align:center;font-size:.85rem;opacity:.85;margin:26px 0 10px}
+  footer a{color:var(--gold);font-weight:700;text-decoration:none}
+  .kadmsg{text-align:center;font-weight:700;font-size:.9rem;margin:8px 0 0}
+  .kadmsg small{font-weight:600;opacity:.9}
+  .ks-look{display:flex;gap:8px;margin-top:12px}
+  .ks-look input{flex:1;min-width:0;padding:11px;border-radius:10px;border:2px solid var(--gold);background:var(--cream);color:#2a0f08;font:inherit}
+  .ks-look button{border:0;border-radius:10px;padding:0 14px;font-weight:900;background:var(--gold);color:var(--red-deep);font:inherit;font-weight:900}
+  #ks-out .err{text-align:center;margin-top:8px;font-weight:700;color:var(--gold-soft)}
+  .item.habis{opacity:.55}
+  .ks-ord{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.25);border:1px solid rgba(255,111,18,.5);font-size:.9rem}
+  .ks-ord small{display:block;opacity:.8;font-size:.75rem}
+  .ks-ord b{text-align:right}
+  .ks-ord.siap{background:#1e8e3e;border-color:#7dff9a;animation:pulseS 1.6s ease-in-out infinite}
+  @keyframes pulseS{50%{box-shadow:0 0 14px rgba(125,255,154,.8)}}
+  .notis{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--gold);color:var(--red-deep);font-weight:900;text-align:center;line-height:1.35;overflow-wrap:anywhere}
+  .perlu{border-radius:14px;outline:3px solid #ff2a1a!important;outline-offset:3px;animation:goyang .45s ease-in-out 1,nyala 1s ease-in-out .45s infinite}
+  input.perlu,textarea.perlu{border-color:#ff2a1a!important;outline-offset:1px;background:#ffe3df!important}
+  @keyframes nyala{0%,100%{box-shadow:0 0 4px 1px rgba(255,42,26,.45);outline-color:#ff2a1a}50%{box-shadow:0 0 22px 7px rgba(255,42,26,.95);outline-color:#ff8a7a}}
+  @keyframes goyang{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+  .perlu-msg{display:block;margin-top:6px;color:#ff8a7a;font-weight:900;font-size:.9rem;animation:kelip 1s ease-in-out infinite}
+  @keyframes kelip{50%{opacity:.45}}
+  @media (prefers-reduced-motion:reduce){.perlu,.perlu-msg{animation:none}}
+  .ke-club{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:11px;border-radius:12px;border:2px solid var(--gold);color:var(--gold);font:inherit;font-weight:900;background:rgba(0,0,0,.25);cursor:pointer}
+  .ke-club .anak{transition:transform .25s}
+  .ke-club.on{border-radius:12px 12px 0 0;background:var(--gold);color:var(--red-deep)}
+  .ke-club.on .anak{transform:rotate(180deg)}
+  .club-buka{margin-top:0!important;border-top:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important;animation:bukaClub .25s ease-out}
+  @keyframes bukaClub{from{opacity:0;transform:translateY(-6px)}}
+  /* DYNUMPH Club: hitam emas berkilau */
+  .ke-club{background:linear-gradient(135deg,#0d0d0d,#3a2a10 55%,#0d0d0d);border:1.5px solid #f0c84b;color:#ffe08a;box-shadow:0 0 12px rgba(240,200,75,.35)}
+  .ke-club.on{background:linear-gradient(135deg,#f0c84b,#b8860b);color:#1a1205;border-color:#f0c84b}
+  #club{background:radial-gradient(circle at 20% 0%,#3a2a10,#0d0d0d 70%);border:1.5px solid #f0c84b;border-top:0;box-shadow:0 0 18px rgba(240,200,75,.3),inset 0 0 0 5px #0d0d0d,inset 0 0 0 6px rgba(240,200,75,.5)}
+  #club .ks-top span,#club p[style*="gold"]{color:#ffe08a}
+  .ulang{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.28);border:2px dashed var(--gold)}
+  .ulang b{color:var(--gold);font-size:.95rem}
+  .ulang p{margin:4px 0 10px;font-size:.9rem}
+  .ulang p:last-child{margin-bottom:0}
+  .ulang button{width:100%;border:0;border-radius:10px;padding:12px;font:inherit;font-weight:900;font-size:1rem;background:var(--gold);color:var(--red-deep);cursor:pointer}
+  .baki-tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--gold);color:var(--red-deep);font-size:.72rem;font-weight:900;vertical-align:middle}
+  .habis-tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#b3261e;color:#fff;font-size:.72rem;font-weight:900;vertical-align:middle}
+</style>
+<link rel="stylesheet" href="kad.css">
+</head>
+<body>
+<div class="gold-line" aria-hidden="true"></div>
+<div class="awning" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <img class="wm" src="img/wordmark.png" alt="DYNUMPH — Cheese on, stress gone">
+    <h1 class="sr">DYNUMPH</h1>
+  </header>
+  <div class="notis hidden" id="notis" role="status"></div>
+  <div class="closed" id="closed" hidden>🔴 Kedai TUTUP sekarang.<br><small style="font-weight:600">Order tak boleh dibuat. Sila cuba lagi nanti.</small></div>
+
+  <img class="banner hidden" src="img/banner.jpg" alt="DYNUMPH — Cheese on, stress gone">
+  <button type="button" class="ke-club" id="ke-club" aria-expanded="false" aria-controls="club"><span>👑 DYNUMPH Club & semak order saya</span><b class="anak">▾</b></button>
+  <div class="kad-setia club-buka" id="club" hidden>
+    <div class="ks-top"><span>👑 DYNUMPH CLUB</span><span>12 cop = 🎁</span></div>
+    <p style="margin-top:8px">Setiap <b>1 item</b> = <b>1 cop</b>. Kumpul <b>12 cop</b>, dapat <b class="hadiah-tajuk"></b>!<br><small><span class="hadiah-pilih"></span>.<br>Minuman Refreshing tak dapat cop.<br>Order online: cop masuk selepas bayaran disahkan. Beli di kedai: imbas QR DYNUMPH Club.<br>Cop luput jika tiada pembelian dalam 3 bulan.</small></p>
+    <p style="margin-top:12px;font-weight:900;color:var(--gold)">🔎 Semak status order & kad saya</p>
+    <div class="ks-look" style="margin-top:6px"><input id="ks-tel" type="tel" inputmode="tel" placeholder="No. telefon anda" aria-label="No. telefon untuk semak order dan kad"><button type="button" id="ks-go">Semak</button></div>
+    <div id="ks-out"></div>
+  </div>
+
+
+  <h2>Menu</h2>
+  <div class="ulang hidden" id="ulang"></div>
+  <div id="ayam-tag" class="baki-tag hidden" style="display:block;width:max-content;margin:0 0 8px;font-size:.85rem;padding:4px 12px"></div>
+  <div class="card" id="menu-sets"></div>
+
+  <div class="card hidden" id="menu-addons"></div>
+
+  <h2>Maklumat Pesanan</h2>
+  <div class="card form">
+    <label for="nama">Nama</label>
+    <input id="nama" autocomplete="name" placeholder="Nama anda">
+
+    <label for="telefon">No. Telefon (WhatsApp)</label>
+    <input id="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 012-345 6789">
+    <small style="display:block;margin-top:4px;opacity:.8;font-size:.78rem">Kami akan WhatsApp anda bila pesanan dah siap.</small>
+
+    <label>⏰ Masa ambil</label>
+    <div class="seg" id="ambil">
+      <label><input type="radio" name="ambil" value="asap" checked><span>Secepat mungkin</span></label>
+      <label><input type="radio" name="ambil" value="pilih"><span>Pilih masa</span></label>
+    </div>
+    <div id="ambil-masa" class="hidden" style="margin-top:8px;display:flex;gap:6px;align-items:center">
+      <select id="am-h" aria-label="Jam"><option>12</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><b>:</b>
+      <select id="am-m" aria-label="Minit"><option>00</option><option>15</option><option>30</option><option>45</option></select>
+      <select id="am-p" aria-label="AM atau PM"><option value="PM">PM</option><option value="AM">AM</option></select>
+    </div>
+
+    <div class="info-note">
+      <div>🛍️ <b>Ambil sendiri</b> di kedai</div>
+      <a id="maps" class="hidden" target="_blank" rel="noopener" style="display:block;margin-top:6px;background:var(--gold);color:var(--red-deep);text-align:center;padding:10px;border-radius:10px;font-weight:900;text-decoration:none">📍 Lokasi kedai (Google Maps)</a>
+      <div id="bayar-note">💳 Bayar dengan <b>DuitNow QR</b> atau <b>Transfer TNG</b></div>
+    </div>
+
+    <label for="nota">Nota (pilihan)</label>
+    <textarea id="nota" placeholder="Contoh: kurang manis, kurang ais"></textarea>
+  </div>
+
+  <div>
+    <h2>Cara Bayaran</h2>
+    <div class="card qrbox">
+      <div class="seg" id="bayar">
+        <label><input type="radio" name="bayar" value="qr"><span>📱 DuitNow QR</span></label>
+        <label id="opt-bank"><input type="radio" name="bayar" value="bank"><span>💸 Transfer TNG</span></label>
+      </div>
+      <p id="bayar-hint" style="margin-top:12px">Pilih cara bayaran di atas.</p>
+      <div id="pay-qr" class="hidden" style="margin-top:14px">
+        <img src="img/duitnow-qr.jpg" alt="DuitNow QR dynumph">
+        <p>Imbas dengan apa-apa app bank atau e-wallet.</p>
+        <a href="img/duitnow-qr.jpg" download="DuitNow-QR-DYNUMPH.jpg">Muat turun QR</a>
+      </div>
+      <div id="pay-bank" class="hidden bank" style="margin-top:14px">
+        <div class="bk-row"><small>Akaun</small><b id="bk-bank"></b></div>
+        <div class="bk-row"><small>Nama akaun</small><b id="bk-nama"></b></div>
+        <div class="bk-row acc"><div><small>No. akaun</small><b id="bk-akaun"></b></div><button type="button" id="bk-copy">📋 Salin</button></div>
+      </div>
+      <div class="receipt hidden" id="receipt-box">
+        <div class="step">Selepas bayar, muat naik bukti pembayaran</div>
+        <label class="pick">📎 Pilih bukti pembayaran<input type="file" id="resit" accept="image/*"></label>
+        <div id="r-preview"></div>
+        <p class="first">Kali pertama order? <a id="wa-first" href="https://wa.me/601126013911?text=Salam%2C%20saya%20nak%20order" target="_blank" rel="noopener">Tekan sini</a> untuk mula chat dengan kami dulu, supaya mudah jumpa chat kami nanti.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Tanya apa-apa? <a id="wa-foot" href="https://wa.me/601126013911">WhatsApp 011-2601 3911</a><br>
+    © DYNUMPH
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="bar">
+  <div class="wrap">
+    <div class="total"><small>Jumlah</small><b id="total">RM0</b></div>
+    <button class="send" id="send">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2z"/></svg>
+      Hantar Order &amp; Bukti Bayaran
+    </button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="kad.js"></script>
+<script>document.querySelectorAll(".hadiah-tajuk").forEach(e => e.textContent = HADIAH.tajuk); document.querySelectorAll(".hadiah-pilih").forEach(e => e.textContent = HADIAH.pilih);</script>
+<script>
+// ===== Tukar menu & harga di sini =====
+let WHATSAPP = "601126013911"; // 011-2601 3911 (asal; owner boleh tukar dari app)
+function setWa(w){
+  if(!/^601\d{7,9}$/.test(w || "")) return;
+  WHATSAPP = w;
+  const l = "0" + w.slice(2), tayang = l.slice(0, 3) + "-" + l.slice(3, -4) + " " + l.slice(-4);
+  const f = document.getElementById("wa-foot"), a = document.getElementById("wa-first");
+  if(f){ f.href = "https://wa.me/" + w; f.textContent = "WhatsApp " + tayang; }
+  if(a) a.href = "https://wa.me/" + w + "?text=Salam%2C%20saya%20nak%20order";
+}
+const MENU = {
+  // kat = kategori, main = dapat cop. Semua item boleh diorder sendiri.
+  sets: [
+    {id:"tenders", kat:"Makanan", name:"Chicken Tenders", price:17, main:true},
+    {id:"minitenders", kat:"Makanan", name:"Mini Chicken Tenders", price:11, main:true},
+    {id:"kakiayam", kat:"Makanan", name:"Kaki Ayam Tanpa Tulang Crispy", price:10, main:true},
+    {id:"chezzybowl", kat:"Makanan", name:"Chezzy Chicken Bowl", price:9, main:true},
+    {id:"chezzyfries", kat:"Makanan", name:"Chezzy Fries", price:5, main:true},
+    {id:"cfgreen", kat:"Cheese Foam", name:"Thai Green Tea Cheesefoam", price:9, main:true},
+    {id:"cfred", kat:"Cheese Foam", name:"Thai Red Tea Cheesefoam", price:9, main:true},
+    {id:"cftaro", kat:"Cheese Foam", name:"Taro Cheesefoam", price:9, main:true},
+    {id:"cfchoc", kat:"Cheese Foam", name:"Chocolate Cheesefoam", price:9, main:true},
+    {id:"cfcoffee", kat:"Cheese Foam", name:"Coffee Cheesefoam", price:9, main:true},
+    {id:"ogred", kat:"Original", name:"Thai Red Tea", price:7, main:true},
+    {id:"oggreen", kat:"Original", name:"Thai Green Tea", price:7, main:true},
+    {id:"ogchoc", kat:"Original", name:"Chocolate", price:7, main:true},
+    {id:"ogtaro", kat:"Original", name:"Taro", price:7, main:true},
+    {id:"ogcoffee", kat:"Original", name:"Coffee", price:7, main:true},
+    {id:"tfgreen", kat:"Taufufa", name:"Thai Green Tea Taufufa", price:8, main:true},
+    {id:"tfred", kat:"Taufufa", name:"Thai Red Tea Taufufa", price:8, main:true},
+    {id:"tftaro", kat:"Taufufa", name:"Taro Taufufa", price:8, main:true},
+    {id:"tfchoc", kat:"Taufufa", name:"Chocolate Taufufa", price:8, main:true},
+    {id:"peach", kat:"Refreshing", name:"Iced Peach Tea", price:4, main:false},
+    {id:"lemon", kat:"Refreshing", name:"Iced Lemon Tea", price:4, main:false},
+  ],
+  addons: [],
+};
+// ======================================
+
+const qty = {};
+let all = [...MENU.sets, ...MENU.addons];
+const $ = s => document.querySelector(s);
+const rm = n => "RM" + (Number.isInteger(n) ? n : n.toFixed(2));
+
+const habisNow = i => i.habis || i.baki === 0;
+const ayamBaki = () => { const m = (MENU.sets || []).find(x => x.baki != null); return m ? m.baki : Infinity; };   // stok ayam dikongsi semua set
+const setQty = () => (MENU.sets || []).reduce((s, m) => s + (qty[m.id] || 0), 0);
+const KAT_IKON = {"makanan":"🍗","cheese foam":"🧀","original":"🥤","taufufa":"🍮","refreshing":"🍋"};
+function render(list, el){
+  let kat = null;
+  el.innerHTML = list.map(i => {
+    const k = (i.kat || "").trim(), head = k && k !== kat ? `<div class="kat">${KAT_IKON[k.toLowerCase()] || "🍽️"} ${gsbEsc(k)}${i.main === false ? '<small>tiada cop</small>' : ""}</div>` : "";
+    kat = k || kat;
+    return head + `
+    <div class="item ${habisNow(i) ? "habis" : ""}">
+      <div class="info">
+        <div class="name">${gsbEsc(i.name)}${habisNow(i) ? '<span class="habis-tag">HABIS</span>' : ""}</div>
+        ${i.desc ? `<div class="desc">${gsbEsc(i.desc)}</div>` : ""}
+        <div class="price">${rm(i.price)}</div>
+      </div>
+      <div class="qty">
+        <button type="button" aria-label="Kurang ${gsbEsc(i.name)}" data-id="${i.id}" data-d="-1">−</button>
+        <span id="q-${i.id}" aria-live="polite">0</span>
+        <button type="button" class="plus" aria-label="Tambah ${gsbEsc(i.name)}" data-id="${i.id}" data-d="1" ${habisNow(i) ? "disabled" : ""}>+</button>
+      </div>
+    </div>`; }).join("");
+}
+// Menu dari sistem (owner ubah dalam app)
+function setMenu(list){
+  if(!Array.isArray(list) || !list.length) return;
+  MENU.sets = list.slice(); MENU.addons = [];   // semua item satu senarai, ikut kategori
+  all = [...MENU.sets, ...MENU.addons];
+  Object.keys(qty).forEach(id => { const m = all.find(x => x.id === id); if(!m || habisNow(m)) delete qty[id]; });
+  let lebih = setQty() - ayamBaki();
+  for(const m of [...MENU.sets].reverse()){ if(lebih <= 0) break; const k = Math.min(qty[m.id] || 0, lebih); if(k){ qty[m.id] -= k; lebih -= k; if(!qty[m.id]) delete qty[m.id]; } }
+  render(MENU.sets, $("#menu-sets"));
+  const b = ayamBaki(), tag = $("#ayam-tag");
+  tag.classList.toggle("hidden", b === Infinity || b === 0);
+  if(b !== Infinity) tag.textContent = `🍗 Tinggal ${b} set lagi hari ini`; render(MENU.addons, $("#menu-addons"));
+
+  update(); renderUlang();
+}
+// ===== Order sama macam last time =====
+function lastOrder(){
+  let l = null; try{ l = JSON.parse(localStorage.getItem("dyn_last") || "null"); }catch(e){}
+  if(!l || !Array.isArray(l.items)) return null;
+  const items = l.items.map(x => ({m: all.find(i => i.name === x.name), qty: Math.floor(Number(x.qty))}))
+    .filter(x => x.m && !habisNow(x.m) && x.qty > 0 && x.qty <= 99);
+  return items.length && items.some(x => MENU.sets.includes(x.m)) ? {nama: l.nama, items} : null;
+}
+function renderUlang(done){
+  const box = $("#ulang"), l = lastOrder();
+  box.classList.toggle("hidden", !l);
+  if(!l) return;
+  const txt = l.items.map(x => `${x.qty} x ${gsbEsc(x.m.name)}`).join(" · ");
+  box.innerHTML = done
+    ? `<b>✅ Menu dah diisi</b><p>${txt}. Boleh tambah atau kurang lagi kalau nak.</p>`
+    : `<b>🔁 Order last time${l.nama ? ` (${gsbEsc(l.nama)})` : ""}</b><p>${txt} · <b>${rm(l.items.reduce((s, x) => s + x.qty * x.m.price, 0))}</b></p><button type="button" id="ulang-go">🔁 Order sama macam last time</button>`;
+}
+document.addEventListener("click", e => {
+  if(!e.target.closest("#ulang-go")) return;
+  const l = lastOrder(); if(!l) return;
+  Object.keys(qty).forEach(k => delete qty[k]);
+  let baki = ayamBaki(), kurang = false;
+  l.items.forEach(x => {
+    let q = x.qty;
+    if(MENU.sets.includes(x.m)){ if(q > baki){ q = baki; kurang = true; } baki -= q; }
+    if(q > 0) qty[x.m.id] = q;
+  });
+  if(!MENU.sets.some(i => qty[i.id])) Object.keys(qty).forEach(k => delete qty[k]);
+  update(); renderUlang(true);
+  if(kurang) toast(`Ayam tinggal ${ayamBaki()} sahaja hari ini. Menu diisi ikut baki.`);
+});
+render(MENU.sets, $("#menu-sets"));
+render(MENU.addons, $("#menu-addons"));
+renderUlang();
+
+function total(){ return all.reduce((s,i) => s + (qty[i.id]||0) * i.price, 0); }
+function update(){
+  all.forEach(i => $("#q-"+i.id).textContent = qty[i.id]||0);
+  const t = total();
+  $("#total").textContent = rm(t);
+  $("#send").classList.toggle("empty", t === 0);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]");
+  if(!b) return;
+  const id = b.dataset.id, it = all.find(x => x.id === id);
+  if(it && habisNow(it) && Number(b.dataset.d) > 0){ toast(it.name + " dah habis"); return; }
+  if(it && it.main && Number(b.dataset.d) > 0 && setQty() >= ayamBaki()){ toast(`Ayam tinggal ${ayamBaki()} sahaja hari ini`); return; }
+  qty[id] = Math.max(0, Math.min(99, (qty[id]||0) + Number(b.dataset.d)));
+  update();
+});
+
+
+// Tandakan kotak yang belum diisi (menyala) bila tekan Hantar
+function semakKosong(){
+  document.querySelectorAll(".perlu").forEach(x => x.classList.remove("perlu"));
+  document.querySelectorAll(".perlu-msg").forEach(x => x.remove());
+  const k = [];
+  const tanda = (el, nama, msg) => { if(!el) return; el.classList.add("perlu"); k.push({el, nama});
+    if(msg) el.insertAdjacentHTML("afterend", `<span class="perlu-msg">⚠️ ${msg}</span>`); };
+  if(!MENU.sets.some(i => qty[i.id])) tanda($("#menu-sets"), "Menu", "Pilih menu dulu (tekan +)");
+  if(!$("#nama").value.trim()) tanda($("#nama"), "Nama", "Sila isi nama");
+  const d = $("#telefon").value.replace(/\D/g, "");
+  if(d.length < 9 || d.length > 13) tanda($("#telefon"), "No. Telefon", "Sila isi No. Telefon yang betul");
+  if(!payMethod()) tanda($("#bayar"), "Cara bayaran", "Pilih cara bayaran");
+  else if(!receipt) tanda($("#receipt-box .pick"), "Bukti bayaran", "Muat naik bukti pembayaran");
+  return k;
+}
+function buangTanda(el){
+  const b = el && el.closest && el.closest(".perlu, .seg, .card");
+  [el, b].forEach(x => { if(x && x.classList && x.classList.contains("perlu")){ x.classList.remove("perlu"); const m = x.nextElementSibling; if(m && m.classList.contains("perlu-msg")) m.remove(); } });
+}
+document.addEventListener("input", e => buangTanda(e.target));
+document.addEventListener("change", e => { buangTanda(e.target); if(e.target.id === "resit") buangTanda($("#receipt-box .pick")); });
+document.addEventListener("click", e => { if(e.target.closest("#menu-sets button.plus")) buangTanda($("#menu-sets")); });
+
+$("#ke-club").addEventListener("click", () => {
+  const c = $("#club"), buka = c.hidden;
+  c.hidden = !buka; $("#ke-club").setAttribute("aria-expanded", String(buka)); $("#ke-club").classList.toggle("on", buka);
+});
+$("#send").addEventListener("click", async () => {
+  const kosong = semakKosong();
+  if(kosong.length){
+    toast("Belum diisi: " + kosong.map(x => x.nama).join(", "));
+    kosong[0].el.scrollIntoView({behavior:"smooth", block:"center"}); return;
+  }
+  if(total() === 0){ toast("Sila pilih menu dulu (tekan +)"); $("#menu-sets").scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  const nama = $("#nama").value.trim();
+  if(!nama){ toast("Sila isi nama anda"); $("#nama").focus(); return; }
+  const telefon = $("#telefon").value.trim();
+  const telDigits = telefon.replace(/\D/g, "");
+  if(telDigits.length < 9 || telDigits.length > 13){ toast("Sila isi No. Telefon yang betul"); $("#telefon").focus(); return; }
+  const cara = payMethod();
+  if(!cara){ toast("Sila pilih cara bayaran"); $("#bayar").scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  if(!receipt){ toast("Sila muat naik bukti pembayaran"); $(".receipt").scrollIntoView({behavior:"smooth",block:"center"}); return; }
+
+  const lines = all.filter(i => qty[i.id]).map(i =>
+    `• ${qty[i.id]} x ${i.name} — ${rm(qty[i.id]*i.price)}`);
+  let msg = `*PESANAN DYNUMPH*\n\n${lines.join("\n")}\n\n*Jumlah: ${rm(total())}*\n\n`
+          + `Nama: ${nama}\nTelefon: ${telefon}\nCara: Ambil sendiri\nBayaran: ${cara}\n`;
+  try{
+    localStorage.setItem("dyn_cust", JSON.stringify({nama, telefon}));
+    localStorage.setItem("dyn_last", JSON.stringify({nama, items: all.filter(i => qty[i.id]).map(i => ({name: i.name, qty: qty[i.id]}))}));
+  }catch(e){}
+  const ambil = pickupText();
+  if(!ambil){ toast("Sila pilih masa ambil"); $("#ambil-masa").focus(); return; }
+  msg += `Masa ambil: ${ambil}\n`;
+  const notaUser = $("#nota").value.trim();
+  if(notaUser) msg += `Nota: ${notaUser}\n`;
+  const nota = `⏰ Ambil: ${ambil} · 💳 ${cara}` + (notaUser ? ` · ${notaUser}` : "");
+
+  if(!(await confirmOrder(all.filter(i => qty[i.id]), nama, telefon, ambil, cara, notaUser))) return;
+
+  if(API_URL){
+    // Simpan pesanan + bukti dalam Google Sheet/Drive, kemudian terus ke chat WhatsApp kedai
+    const btn = $("#send"); btn.disabled = true; const old = btn.innerHTML;
+    btn.textContent = "Menghantar…";
+    try{
+      const image = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(receipt); });
+      const items = all.filter(i => qty[i.id]).map(i => ({name: i.name, qty: qty[i.id]}));
+      const res = await fetch(API_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"},
+        body: JSON.stringify({nama, telefon, nota, items, image})});
+      const out = await res.json();
+      if(out.closed){ shopClosed(); return; }
+      if(out.kurang){ setMenu(out.menu); toast("Maaf, stok tak cukup: " + out.kurang.join(", ") + ". Sila ubah pesanan."); $("#menu-sets").scrollIntoView({behavior:"smooth",block:"center"}); return; }
+      if(out.habis){ setMenu(out.menu); toast("Maaf, dah habis: " + out.habis.join(", ") + ". Sila ubah pesanan."); $("#menu-sets").scrollIntoView({behavior:"smooth",block:"center"}); return; }
+      if(!out.ok) throw new Error(out.error || "Gagal");
+      msg = `*No. Pesanan: ${out.no}*\n` + msg + `\nBukti pembayaran: ${out.url}` + lokasiTxt();
+      window.location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    }catch(err){
+      toast("Tak dapat simpan bukti. Pesanan dihantar, sila lampirkan bukti dalam chat.");
+      fallback(msg + `\n(Bukti pembayaran akan dihantar dalam chat)` + lokasiTxt());
+    }finally{ if($("#closed").hidden){ btn.disabled = false; btn.innerHTML = old; } }
+    return;
+  }
+  msg += `\n(Bukti pembayaran dilampirkan)` + lokasiTxt();
+
+  const data = {files: [receipt], text: msg};
+  if(navigator.canShare && navigator.canShare(data)){
+    // Hantar pesanan + gambar bukti pembayaran sekali gus
+    try{ await navigator.share(data); toast("Terima kasih! Pesanan dihantar 🙏"); }
+    catch(e){ if(e.name !== "AbortError") fallback(msg); }
+  } else {
+    fallback(msg);
+  }
+});
+// Pelayar yang tak boleh kongsi gambar: buka chat dengan teks, muat turun gambar untuk dilampirkan
+function fallback(msg){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(receipt); a.download = "bukti-pembayaran.jpg"; a.click();
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+  toast("Bukti pembayaran dimuat turun. Lampirkan melalui 📎 dalam chat.");
+}
+
+// ===== Resit: kecilkan gambar supaya jimat data =====
+let receipt = null; // File (JPEG yang dah dikecilkan)
+const kb = n => Math.round(n/1024) + " KB";
+async function shrink(file, maxSide = 1280, quality = 0.7){
+  const url = URL.createObjectURL(file);
+  try{
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    const k = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise(ok => c.toBlob(ok, "image/jpeg", quality));
+    return new File([blob], "bukti-pembayaran.jpg", {type: "image/jpeg"});
+  } finally { URL.revokeObjectURL(url); }
+}
+$("#resit").addEventListener("change", async e => {
+  const f = e.target.files[0];
+  const box = $("#r-preview");
+  if(!f){ return; }
+  if(!f.type.startsWith("image/")){ toast("Sila pilih fail gambar"); e.target.value = ""; return; }
+  box.innerHTML = "<small>Sedang memproses gambar…</small>";
+  try{
+    receipt = await shrink(f);
+    const src = URL.createObjectURL(receipt);
+    box.innerHTML = `<img src="${src}" alt="Bukti pembayaran"><small>✅ Bukti pembayaran sedia (${kb(f.size)} → ${kb(receipt.size)})</small>`;
+  }catch(err){
+    receipt = null; box.innerHTML = ""; toast("Gambar tak dapat dibaca, cuba gambar lain");
+  }
+});
+
+let toastT;
+// ===== Ingat nama & telefon (disimpan dalam telefon customer sahaja) =====
+try{
+  const c = JSON.parse(localStorage.getItem("dyn_cust") || "null");
+  if(c){ if(c.nama && !$("#nama").value) $("#nama").value = c.nama; if(c.telefon && !$("#telefon").value) $("#telefon").value = c.telefon; }
+}catch(e){}
+// ===== Masa ambil =====
+function pickupText(){
+  const v = (document.querySelector('input[name="ambil"]:checked') || {}).value;
+  if(v === "asap") return "Secepat mungkin";
+  return `${$("#am-h").value}:${$("#am-m").value} ${$("#am-p").value}`;
+}
+document.querySelectorAll('input[name="ambil"]').forEach(r => r.addEventListener("change", () => {
+  const pilih = document.querySelector('input[name="ambil"]:checked').value === "pilih";
+  $("#ambil-masa").classList.toggle("hidden", !pilih);
+  if(pilih && !$("#ambil-masa").dataset.set){
+    $("#ambil-masa").dataset.set = "1";
+    const d = new Date(Date.now() + 60*60000); let h = d.getHours(), m = Math.ceil(d.getMinutes()/15)*15;
+    if(m === 60){ m = 0; h = (h + 1) % 24; }
+    if(h < 12){ h = 12; m = 0; }   // utamakan PM
+    $("#am-h").value = String(h % 12 || 12); $("#am-m").value = String(m).padStart(2,"0"); $("#am-p").value = "PM";
+  }
+}));
+// ===== Semak pesanan sebelum hantar =====
+function confirmOrder(items, nama, telefon, ambil, cara, nota){
+  return new Promise(done => {
+    const e = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const w = document.createElement("div"); w.className = "confirm"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true");
+    w.innerHTML = `<div class="box">
+      <h3>✅ Semak pesanan anda</h3>
+      ${items.map(i => `<div class="row"><span>${qty[i.id]} x ${e(i.name)}</span><b>${rm(qty[i.id]*i.price)}</b></div>`).join("")}
+      <div class="row"><span>Jumlah</span><span class="tot">${rm(total())}</span></div>
+      <div class="row"><span>Nama</span><b>${e(nama)}</b></div>
+      <div class="row"><span>Telefon</span><b>${e(telefon)}</b></div>
+      <div class="row"><span>⏰ Masa ambil</span><b>${e(ambil)}</b></div>
+      <div class="row"><span>💳 Bayaran</span><b>${e(cara)}</b></div>
+      ${nota ? `<div class="row"><span>📝 Nota</span><b>${e(nota)}</b></div>` : ""}
+      <div class="btns"><button class="back" type="button">✏️ Ubah</button><button class="ok" type="button">Betul, Hantar</button></div>
+    </div>`;
+    const close = v => { w.remove(); done(v); };
+    w.querySelector(".back").onclick = () => close(false);
+    w.querySelector(".ok").onclick = () => close(true);
+    w.addEventListener("click", ev => { if(ev.target === w) close(false); });
+    document.body.appendChild(w); w.querySelector(".ok").focus();
+  });
+}
+// ===== Cara bayaran =====
+const BANK = { bank: "TNG eWallet", nama: "dynumph", akaun: "9988001014432" };   // isi maklumat akaun bank di sini
+if(!BANK.akaun){ $("#opt-bank").classList.add("hidden"); $("#bayar-note").innerHTML = "💳 Bayar dengan <b>DuitNow QR</b>"; }
+$("#bk-bank").textContent = BANK.bank; $("#bk-nama").textContent = BANK.nama; if(!BANK.nama) $("#bk-nama").parentElement.classList.add("hidden"); $("#bk-akaun").textContent = BANK.akaun;
+function payMethod(){
+  const v = (document.querySelector('input[name="bayar"]:checked') || {}).value;
+  return v === "qr" ? "DuitNow QR" : v === "bank" ? "Transfer TNG" : "";
+}
+document.querySelectorAll('input[name="bayar"]').forEach(r => r.addEventListener("change", () => {
+  const v = document.querySelector('input[name="bayar"]:checked').value;
+  $("#pay-qr").classList.toggle("hidden", v !== "qr");
+  $("#pay-bank").classList.toggle("hidden", v !== "bank");
+  $("#receipt-box").classList.remove("hidden"); $("#bayar-hint").classList.add("hidden");
+}));
+$("#bk-copy").onclick = async () => {
+  const no = BANK.akaun.replace(/\D/g, "");
+  try{ await navigator.clipboard.writeText(no); }
+  catch(e){ const t = document.createElement("textarea"); t.value = no; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  $("#bk-copy").textContent = "✅ Disalin"; toast("No. akaun disalin: " + no);
+  setTimeout(() => $("#bk-copy").textContent = "📋 Salin", 2000);
+};
+// ===== Lokasi kedai =====
+// Link lokasi datang dari app owner (Google Maps); juga disertakan di hujung mesej WhatsApp order
+const lokasiTxt = () => { const h = $("#maps").getAttribute("href"); return $("#maps").classList.contains("hidden") || !h ? "" : `\n\n📍 *Lokasi DYNUMPH:*\n${h}`; };
+function setMaps(u){
+  if(!/^https:\/\//.test(u || "")) return;
+  $("#maps").href = u; $("#maps").classList.remove("hidden");
+}
+function shopClosed(){
+  $("#closed").hidden = false; $("#send").disabled = true; $("#send").textContent = "Kedai tutup";
+  $("#closed").scrollIntoView({behavior:"smooth",block:"center"});
+}
+// ===== Banner (owner boleh tukar dari app) =====
+const BANNER_ASAL = "img/banner.jpg";
+try{ const c = JSON.parse(localStorage.getItem("dyn_banner") || "null"); if(c && c.img){ $(".banner").src = c.img; $(".banner").classList.remove("hidden"); } }catch(e){}
+function banner(ver){
+  let c = null; try{ c = JSON.parse(localStorage.getItem("dyn_banner") || "null"); }catch(e){}
+  if(!ver){ if(c){ localStorage.removeItem("dyn_banner"); $(".banner").src = BANNER_ASAL; } $(".banner").classList.add("hidden"); return; }   // DYNUMPH: tiada banner asal (logo dah ada di atas)
+  if(c && c.v === ver && c.img){ $(".banner").src = c.img; $(".banner").classList.remove("hidden"); return; }
+  fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({action:"banner"})})
+    .then(r => r.json()).then(b => {
+      if(!b || !b.img) return;
+      $(".banner").src = b.img; $(".banner").classList.remove("hidden");
+      try{ localStorage.setItem("dyn_banner", JSON.stringify({v: ver, img: b.img})); }catch(e){}
+    }).catch(()=>{});
+}
+// Semak kedai buka atau tutup
+if(API_URL) fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({action:"shop"})})
+  .then(r => r.json()).then(o => {
+    if(o && o.menu) setMenu(o.menu);
+    banner(o && o.bannerVer);
+    if(o && o.wa) setWa(o.wa);
+    if(o && o.maps) setMaps(o.maps);
+    if(o && o.notis){ $("#notis").textContent = "📢 🔥 " + String(o.notis).replace(/^[\s📢🔥]+/u, ""); $("#notis").classList.remove("hidden"); }
+    const j = o && o.jadual, jam = s => { const [h, m] = s.split(":").map(Number); return `${h % 12 || 12}:${String(m).padStart(2,"0")} ${h < 12 ? "AM" : "PM"}`; };
+    const HARI = ["Ahad","Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu"];
+    if(o && o.cuti) $("#closed").firstChild.textContent = "📅 Hari ini CUTI.";
+    if(j && j.cuti && j.cuti.length) $("#closed small").insertAdjacentHTML("afterend", `<br><small style="font-weight:600">Cuti setiap: ${[1,2,3,4,5,6,0].filter(d => j.cuti.includes(d)).map(d => HARI[d]).join(", ")}</small>`);
+    if(j && j.on) $("#closed small").textContent = j.buka === j.tutup ? "Order tak boleh dibuat. Sila cuba lagi nanti." : `Waktu order: ${jam(j.buka)} – ${jam(j.tutup)}. Sila cuba lagi nanti.`;
+    if(o && o.open === false){ $("#closed").hidden = false; $("#send").disabled = true; $("#send").textContent = "Kedai tutup"; }
+  }).catch(()=>{});
+function toast(m){ const el=$("#toast"); el.textContent=m; el.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("show"),2500); }
+if(API_URL) document.querySelector(".qrbox p.first").remove();
+// Sementara sistem belum disambungkan: pautan untuk owner memasang sistem
+if(!API_URL){ const f = document.querySelector("footer"); f.insertAdjacentHTML("beforeend", '<br><a href="salin-kod.html" style="display:inline-block;margin-top:10px;background:#ff6f12;color:#011f05;padding:10px 16px;border-radius:10px">⚙️ Pasang sistem (owner)</a>'); }
+update();
+// ===== Semak kad DYNUMPH Club =====
+try{ const c = JSON.parse(localStorage.getItem("dyn_cust") || "null"); if(c && c.telefon) $("#ks-tel").value = c.telefon; }catch(e){}
+$("#ks-go").addEventListener("click", async () => {
+  const tel = $("#ks-tel").value.trim(), out = $("#ks-out");
+  if(tel.replace(/\D/g, "").length < 9){ out.innerHTML = '<p class="err">Sila isi No. Telefon yang betul</p>'; return; }
+  out.innerHTML = '<p class="err">Menyemak…</p>';
+  try{
+    const k = await gsbSemak(tel);
+    if(!k){ out.innerHTML = '<p class="err">Semakan kad belum tersedia. Cuba lagi nanti.</p>'; return; }
+    if(k.bad){ out.innerHTML = '<p class="err">Sila isi No. Telefon yang betul</p>'; return; }
+    let nama = ""; try{ const c = JSON.parse(localStorage.getItem("dyn_cust") || "null"); if(c && String(c.telefon).replace(/\D/g, "").endsWith(tel.replace(/\D/g, "").slice(-9))) nama = c.nama; }catch(e){}
+    const ST = {Baru: "⏳ Sedang disediakan", Siap: "✅ Siap, boleh ambil", Diambil: "👍 Dah diambil", Batal: "✖ Dibatalkan"};
+    const ord = (k.order || []).map(o => `<div class="ks-ord ${o.status === "Siap" ? "siap" : ""}"><span>🧾 ${gsbEsc(o.no)}<small>${new Date(o.masa).toLocaleTimeString("ms-MY", {hour:"numeric", minute:"2-digit"})}</small></span><b>${ST[o.status] || gsbEsc(o.status)}</b></div>`).join("");
+    out.innerHTML = (ord ? `<p class="kadmsg" style="text-align:left">Order 24 jam terakhir:</p>${ord}` : `<p class="kadmsg">Tiada order dalam 24 jam terakhir.</p>`)
+      + gsbKad(k.cop, nama, k.hadiah, k.luput, k.hangus) + (k.tunggu ? `<p class="kadmsg">⏳ +${k.tunggu} cop sedang menunggu pengesahan.</p>` : "");
+  }catch(e){ out.innerHTML = '<p class="err">Tak dapat semak. Semak internet dan cuba lagi.</p>'; }
+});
+$("#ks-tel").addEventListener("keydown", e => { if(e.key === "Enter") $("#ks-go").click(); });
+</script>
+</body>
+</html>

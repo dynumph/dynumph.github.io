@@ -1,0 +1,22 @@
+# Rancangan DYNUMPH
+
+Kedai: **DYNUMPH** · "Cheese on, stress gone" · WhatsApp 011-2601 3911
+Bayaran: DuitNow QR (nama: dynumph) atau Transfer TNG eWallet 9988001014432.
+
+## Siap
+- Salinan penuh sistem GSB: laman order, laman cop di kedai (chop), app admin (PWA), kad DYNUMPH Club, laporan jualan.
+- Warna ikut logo: hijau gelap + oren. Logo tulisan DYNUMPH di atas laman; ikon app huruf "D".
+- Menu ikut kategori: Makanan, Cheese Foam, Original, Taufufa, Refreshing. Semua item boleh diorder sendiri (tiada add-on).
+- Kad cop: semua item dapat cop **kecuali Refreshing**. 12 cop = 1 hadiah (teks hadiah dalam `kad.js` dan `admin.html`, pemboleh ubah `HADIAH`).
+- Editor menu dalam app: ada ruang Kategori, dan pilihan "Dapat cop / Tiada cop".
+- Tiada stok ayam bersama; guna butang Habis setiap menu.
+- Tiada banner asal (logo dah ada di atas). Owner boleh letak banner sendiri dari app.
+- No. pesanan bermula `DYN-`. Simpanan telefon (`dyn_*`) dan cache (`dyn-*`) berasingan dari GSB.
+
+## Belum siap
+- Deploy Apps Script dalam akaun Google adik, kemudian isi `API_URL` dalam `config.js` (owner minta buat paling akhir).
+- Hidupkan GitHub Pages (Settings → Pages → main).
+- Sahkan hadiah 12 cop.
+
+## Owner tak mahu
+- (belum ada)
