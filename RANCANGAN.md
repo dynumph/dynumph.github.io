@@ -10,7 +10,7 @@ Bayaran: DuitNow QR (nama: dynumph) atau Transfer TNG eWallet 9988001014432.
 - Kad cop: semua item dapat cop **kecuali Refreshing**. 12 cop = 1 hadiah (teks hadiah dalam `kad.js` dan `admin.html`, pemboleh ubah `HADIAH`).
 - Editor menu dalam app: ada ruang Kategori, dan pilihan "Dapat cop / Tiada cop".
 - Tiada stok ayam bersama; guna butang Habis setiap menu.
-- Tiada banner asal (logo dah ada di atas). Owner boleh letak banner sendiri dari app.
+- Banner asal: gambar Dynumph dengan dua cawan cheesefoam (img/banner.jpg). Owner boleh tukar dari app.
 - No. pesanan bermula `DYN-`. Simpanan telefon (`dyn_*`) dan cache (`dyn-*`) berasingan dari GSB.
 
 ## Belum siap

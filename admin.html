@@ -650,17 +650,17 @@ async function openBanner(){
   $("#dbox").innerHTML = `<h3 style="margin:0 0 6px">🖼️ Banner laman order</h3>
     <p style="margin:0 0 10px;font-size:.85rem;opacity:.9">Pilih gambar <b>landscape</b> (melintang) dari telefon. Saiz disesuaikan sendiri supaya muat elok.</p>
     <b>Banner sekarang:</b>
-    <p id="b-none" style="margin:6px 0 14px;padding:12px;border-radius:12px;border:1px dashed var(--gold);text-align:center;font-size:.9rem">Tiada banner (laman order tunjuk logo sahaja)</p><img id="b-now" class="hidden" alt="Banner sekarang" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block">
+    <img id="b-now" src="img/banner.jpg" alt="Banner sekarang" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block">
     <label style="display:block;text-align:center;border:2px dashed var(--gold);border-radius:12px;padding:14px;font-weight:900;color:var(--gold);cursor:pointer">📷 Pilih gambar baru<input type="file" id="b-file" accept="image/*" style="display:none"></label>
     <div id="b-prev" class="hidden" style="margin-top:12px"><b>Banner baru:</b><img id="b-img" alt="Banner baru" style="width:100%;border-radius:12px;margin:6px 0 10px;display:block">
       <button type="button" id="b-save" style="width:100%;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:900;font-size:1.05rem;background:var(--gold);color:#011f05">💾 Simpan banner</button></div>
-    <button type="button" id="b-reset" style="width:100%;margin-top:10px;border:2px solid var(--gold);border-radius:12px;padding:12px;font:inherit;font-weight:900;background:transparent;color:var(--gold)">🗑️ Buang banner</button>
+    <button type="button" id="b-reset" style="width:100%;margin-top:10px;border:2px solid var(--gold);border-radius:12px;padding:12px;font:inherit;font-weight:900;background:transparent;color:var(--gold)">↩️ Guna banner asal</button>
     <button class="close" id="dclose">Tutup ✕</button>`;
   $("#detail").classList.remove("staff","hidden");
   $("#b-file").onchange = e => pickBanner(e.target.files[0]);
   $("#b-save").onclick = () => saveBanner(false);
-  $("#b-reset").onclick = () => { if(confirm("Buang banner? Laman order akan tunjuk logo sahaja.")) saveBanner(true); };
-  try{ const out = await postApi({action:"banner"}); if(out.img && $("#b-now")){ $("#b-now").src = out.img; $("#b-now").classList.remove("hidden"); $("#b-none").classList.add("hidden"); } }catch(e){}
+  $("#b-reset").onclick = () => { if(confirm("Guna banner asal semula?")) saveBanner(true); };
+  try{ const out = await postApi({action:"banner"}); if(out.img && $("#b-now")) $("#b-now").src = out.img; }catch(e){}
 }
 function pickBanner(f){
   if(!f || !f.type.startsWith("image/")){ alert("Sila pilih fail gambar"); return; }
@@ -681,11 +681,11 @@ function pickBanner(f){
 }
 async function saveBanner(reset){
   if(!reset && !bannerBaru){ alert("Pilih gambar dulu"); return; }
-  busy(reset ? "Membuang banner…" : "Memuat naik banner…");
+  busy(reset ? "Tukar ke banner asal…" : "Memuat naik banner…");
   try{
     const out = await postApi(reset ? {action:"setbanner", reset: true} : {action:"setbanner", image: bannerBaru});
     if(!out.ok) throw new Error(out.error);
-    closeDetail(); busy(reset ? "✅ Banner dibuang" : "✅ Banner baru dipaparkan di laman order"); setTimeout(() => busy(""), 2200);
+    closeDetail(); busy(reset ? "✅ Banner asal digunakan" : "✅ Banner baru dipaparkan di laman order"); setTimeout(() => busy(""), 2200);
   }catch(e){ busy(""); alert("Gagal: " + (e.message || "semak internet")); }
 }
 // ===== Nombor WhatsApp order =====

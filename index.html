@@ -172,7 +172,7 @@
   <div class="notis hidden" id="notis" role="status"></div>
   <div class="closed" id="closed" hidden>🔴 Kedai TUTUP sekarang.<br><small style="font-weight:600">Order tak boleh dibuat. Sila cuba lagi nanti.</small></div>
 
-  <img class="banner hidden" src="img/banner.jpg" alt="DYNUMPH — Cheese on, stress gone">
+  <img class="banner" src="img/banner.jpg" alt="DYNUMPH — Cheese on, stress gone · minuman cheesefoam">
   <button type="button" class="ke-club" id="ke-club" aria-expanded="false" aria-controls="club"><span>👑 DYNUMPH Club & semak order saya</span><b class="anak">▾</b></button>
   <div class="kad-setia club-buka" id="club" hidden>
     <div class="ks-top"><span>👑 DYNUMPH CLUB</span><span>12 cop = 🎁</span></div>
@@ -618,7 +618,7 @@ const BANNER_ASAL = "img/banner.jpg";
 try{ const c = JSON.parse(localStorage.getItem("dyn_banner") || "null"); if(c && c.img){ $(".banner").src = c.img; $(".banner").classList.remove("hidden"); } }catch(e){}
 function banner(ver){
   let c = null; try{ c = JSON.parse(localStorage.getItem("dyn_banner") || "null"); }catch(e){}
-  if(!ver){ if(c){ localStorage.removeItem("dyn_banner"); $(".banner").src = BANNER_ASAL; } $(".banner").classList.add("hidden"); return; }   // DYNUMPH: tiada banner asal (logo dah ada di atas)
+  if(!ver){ if(c){ localStorage.removeItem("dyn_banner"); $(".banner").src = BANNER_ASAL; } return; }
   if(c && c.v === ver && c.img){ $(".banner").src = c.img; $(".banner").classList.remove("hidden"); return; }
   fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({action:"banner"})})
     .then(r => r.json()).then(b => {
